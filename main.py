@@ -15,3 +15,7 @@ print(df)
 
 topper = df.loc[df["average"].idxmax()]
 print("Topper:",topper["name"],"-",topper["average"])
+
+subject_avg= df[subjects].mean(axis=0).round(2)
+print("\nAverage per subject")
+print(subject_avg)
