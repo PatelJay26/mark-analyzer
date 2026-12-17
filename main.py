@@ -5,4 +5,10 @@ df = pd.read_csv("marks.csv")
 subjects= ["maths", "physics","python"]
 df["average"]=df[subjects].mean(axis=1).round(2)
 
+df["grade"]=pd.cut(
+    df["average"],
+    bins=[0,60,75,85,100],
+    labels=["D","C","B","A"],
+    include_lowest=True,
+)
 print(df)
