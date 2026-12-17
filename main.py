@@ -12,3 +12,18 @@ df["grade"]=pd.cut(
     include_lowest=True,
 )
 print(df)
+
+topper = df.loc[df["average"].idxmax()]
+print("Topper:",topper["name"],"-",topper["average"])
+
+subject_avg= df[subjects].mean(axis=0).round(2)
+print("\nAverage per subject")
+print(subject_avg)
+
+ranked = df.sort_values("average",ascending=False).reset_index(drop=True)
+ranked["rank"]=ranked.index + 1
+
+print("\n Ranking:")
+print(ranked[["rank","name","average","grade"]])
+
+ranked.to_csv("Results.csv",index=False)
