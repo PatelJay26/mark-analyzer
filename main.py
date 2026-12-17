@@ -12,3 +12,6 @@ df["grade"]=pd.cut(
     include_lowest=True,
 )
 print(df)
+
+topper = df.loc[df["average"].idxmax()]
+print("Topper:",topper["name"],"-",topper["average"])
